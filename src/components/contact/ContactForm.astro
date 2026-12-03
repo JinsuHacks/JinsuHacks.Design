@@ -10,18 +10,13 @@ const { class: className = '' } = Astro.props;
   class={`contact-form ${className}`}
   name="contact"
   method="POST"
-  action="/contact/?success=true"
-  data-netlify="true"
-  netlify-honeypot="bot-field"
+  action="/contact-submit.php"
   data-contact-form
 >
-  <input type="hidden" name="form-name" value="contact" />
   <p class="form-honeypot" aria-hidden="true">
     <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
   </p>
-  <p class="contact-form__success" data-form-success role="status" tabindex="-1" hidden>
-    Thanks—your message has been received. We’ll be in touch soon.
-  </p>
+  <p class="contact-form__status" data-form-status role="status" tabindex="-1" hidden></p>
   <div class="form-row">
     <div class="form-group">
       <label for="name" class="form-label">Name</label>
@@ -100,7 +95,7 @@ const { class: className = '' } = Astro.props;
 
   <div class="form-group">
     <button type="submit" class="button button--primary button--lg" style="width: 100%;">
-      Send Message
+      <span data-submit-label>Send Message</span>
       <svg class="button__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M5 12h14M12 5l7 7-7 7"></path>
       </svg>
@@ -114,12 +109,45 @@ const { class: className = '' } = Astro.props;
 
 <script>
   const form = document.querySelector('[data-contact-form]');
-  const successMessage = form?.querySelector('[data-form-success]');
+  const status = form?.querySelector('[data-form-status]');
+  const submitButton = form?.querySelector('button[type="submit"]');
+  const submitLabel = form?.querySelector('[data-submit-label]');
 
-  if (new URLSearchParams(window.location.search).has('success') && successMessage) {
-    successMessage.hidden = false;
-    successMessage.focus();
-  }
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement) || !(submitButton instanceof HTMLButtonElement)) return;
+
+    status.hidden = true;
+    submitButton.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || typeof result?.message !== 'string') {
+        throw new Error(typeof result?.message === 'string' ? result.message : 'Unable to send your message. Please try again.');
+      }
+
+      status.textContent = result.message;
+      status.classList.remove('contact-form__status--error');
+      form.reset();
+    } catch (error) {
+      status.textContent = error instanceof Error
+        ? error.message
+        : 'Unable to send your message. Please try again.';
+      status.classList.add('contact-form__status--error');
+    } finally {
+      status.hidden = false;
+      status.focus();
+      submitButton.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send Message';
+    }
+  });
 
   form?.querySelectorAll('.form-input, .form-textarea, .form-select').forEach(field => {
     field.addEventListener('input', () => {
@@ -157,13 +185,18 @@ const { class: className = '' } = Astro.props;
     border: 0;
   }
 
-  .contact-form__success {
+  .contact-form__status {
     padding: var(--space-4);
     border: 1px solid rgba(132, 204, 22, .45);
     border-radius: var(--radius-lg);
     margin-bottom: var(--space-6);
     background: rgba(163, 230, 53, .14);
     color: var(--color-text);
+  }
+
+  .contact-form__status--error {
+    border-color: rgba(236, 72, 153, .45);
+    background: rgba(236, 72, 153, .1);
   }
 
   .form-row {

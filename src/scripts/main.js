@@ -14,6 +14,7 @@ import { initScrollReveal } from './scroll-reveal.js';
 import { initGeoShapes } from './geo-shapes.js';
 import { initCounters } from './counters.js';
 import { initImageLoader } from './image-loader.js';
+import { initCursorEffects } from './cursor-effects.js';
 
 // Global initialization
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGeoShapes();
   initCounters();
   initImageLoader();
+  initCursorEffects();
 
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -37,6 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  document.addEventListener('astro:page-load', initCursorEffects);
 
   // Active nav highlighting
   const currentPath = window.location.pathname;

@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+public/vendor/
+contact-config.php
 .pnp
 .pnp.js
 
