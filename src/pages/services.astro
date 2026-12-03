@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer.astro';
 import ServiceCard from '@/components/services/ServiceCard.astro';
 import ProcessStep from '@/components/services/ProcessStep.astro';
 import servicesData from '@/data/services.json';
+import VistaIcon from '@/components/ui/VistaIcon.astro';
 ---
 
 <BaseLayout title="Services" description="Brand identity, product design, web development, motion, design systems and illustration—with the decisions and details considered from brief to build.">
@@ -13,12 +14,12 @@ import servicesData from '@/data/services.json';
   </slot>
 
   <!-- Hero -->
-  <section class="hero" style="min-height: 60vh; min-height: 60dvh;">
+  <section class="hero hero--aero-image hero--aero-services" style="min-height: 60vh; min-height: 60dvh;">
     <div class="mesh-gradient" aria-hidden="true"></div>
     <div class="metro-grid metro-grid--animated" aria-hidden="true"></div>
     <div class="hero__content">
       <div class="hero__badge" data-animate="fade-in-up">
-        <span aria-hidden="true">🎯</span>
+        <VistaIcon name="bench" size={24} />
         <span>Services, from identity through implementation</span>
       </div>
       <h1 class="hero__title" data-animate="fade-in-up" style="animation-delay: 150ms;">

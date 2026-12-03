@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import CapabilitiesShowcase from '@/components/home/CapabilitiesShowcase.astro';
+import VistaIcon from '@/components/ui/VistaIcon.astro';
 ---
 
 <BaseLayout title="Capabilities" description="Explore the brand, product, web and design-system work JinsuHacks can plan, design and build.">
@@ -16,7 +17,7 @@ import CapabilitiesShowcase from '@/components/home/CapabilitiesShowcase.astro';
     <div class="metro-grid metro-grid--animated" aria-hidden="true"></div>
     <div class="hero__content">
       <div class="hero__badge" data-animate="fade-in-up">
-        <span aria-hidden="true">🏆</span>
+        <VistaIcon name="marketplace" size={24} />
         <span>What we can make</span>
       </div>
       <h1 class="hero__title" data-animate="fade-in-up" style="animation-delay: 150ms;">

@@ -73,6 +73,9 @@
   --color-text-inverse: var(--metro-white);
   --color-border: var(--metro-gray-200);
   --color-border-dark: var(--metro-gray-800);
+  --dark-aero-background-image:
+    linear-gradient(rgba(5, 5, 8, 0.58), rgba(5, 5, 8, 0.58)),
+    url('/images/dark-aero-background.webp');
 
   /* ============================================
      GLASS / GLOSS EFFECTS (Frutiger Aero)
@@ -140,8 +143,8 @@
   /* ============================================
      TYPOGRAPHY
      ============================================ */
-  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --font-display: 'Nunito', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', 'Arial', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Fluid Type Scale - clamp(min, preferred, max) */

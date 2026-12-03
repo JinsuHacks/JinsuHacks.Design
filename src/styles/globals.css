@@ -42,6 +42,15 @@ body {
   overflow-x: hidden;
 }
 
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image: var(--dark-aero-background-image);
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+}
+
 /* ============================================
    TYPOGRAPHY BASE
    ============================================ */
@@ -92,7 +101,10 @@ code, pre, kbd, samp {
 
 pre {
   background: var(--color-bg-dark);
-  color: var(--color-text-inverse);
+  background-image: var(--dark-aero-background-image);
+  background-position: center;
+  background-size: cover;
+  color: var(--metro-white);
   padding: var(--space-4);
   border-radius: var(--radius-lg);
   overflow-x: auto;
@@ -271,20 +283,20 @@ label {
 .grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
 .grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
 
-@media (max-width: 1024px) {
+@media (min-width: 1024px) {
   .lg\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
   .lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
   .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
   .lg\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
 }
 
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .md\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
   .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
   .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640px) {
   .sm\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
   .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
 }
@@ -298,14 +310,14 @@ label {
 .col-span-6 { grid-column: span 6; }
 .col-span-full { grid-column: 1 / -1; }
 
-@media (max-width: 1024px) {
+@media (min-width: 1024px) {
   .lg\:col-span-1 { grid-column: span 1; }
   .lg\:col-span-2 { grid-column: span 2; }
   .lg\:col-span-3 { grid-column: span 3; }
   .lg\:col-span-full { grid-column: 1 / -1; }
 }
 
-@media (max-width: 768px) {
+@media (min-width: 768px) {
   .md\:col-span-full { grid-column: 1 / -1; }
 }
 
@@ -491,9 +503,19 @@ label {
 .bg-accent { background-color: var(--color-accent); }
 .bg-bg { background-color: var(--color-bg); }
 .bg-bg-alt { background-color: var(--color-bg-alt); }
-.bg-bg-dark { background-color: var(--color-bg-dark); }
+.bg-bg-dark {
+  background-color: var(--color-bg-dark);
+  background-image: var(--dark-aero-background-image);
+  background-position: center;
+  background-size: cover;
+}
 .bg-white { background-color: var(--metro-white); }
-.bg-black { background-color: var(--metro-black); }
+.bg-black {
+  background-color: var(--metro-black);
+  background-image: var(--dark-aero-background-image);
+  background-position: center;
+  background-size: cover;
+}
 
 .bg-gradient-1 { background: var(--gradient-1); }
 .bg-gradient-2 { background: var(--gradient-2); }

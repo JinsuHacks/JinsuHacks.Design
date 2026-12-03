@@ -4,6 +4,7 @@ import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import ContactForm from '@/components/contact/ContactForm.astro';
 import contactData from '@/data/contact.json';
+import VistaIcon from '@/components/ui/VistaIcon.astro';
 ---
 
 <BaseLayout title="Contact" description="Get in touch with JinsuHacks.Design. Let's discuss your project and how we can help you achieve your goals.">
@@ -12,12 +13,12 @@ import contactData from '@/data/contact.json';
   </slot>
 
   <!-- Hero -->
-  <section class="hero" style="min-height: 50vh; min-height: 50dvh;">
+  <section class="hero hero--aero-image hero--aero-contact" style="min-height: 50vh; min-height: 50dvh;">
     <div class="mesh-gradient" aria-hidden="true"></div>
     <div class="metro-grid metro-grid--animated" aria-hidden="true"></div>
     <div class="hero__content">
       <div class="hero__badge" data-animate="fade-in-up">
-        <span aria-hidden="true">📩</span>
+        <VistaIcon name="messenger" size={24} />
         <span>What are you working through?</span>
       </div>
       <h1 class="hero__title" data-animate="fade-in-up" style="animation-delay: 150ms;">

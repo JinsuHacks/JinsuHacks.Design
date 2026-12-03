@@ -177,7 +177,10 @@
     padding: 12px 14px;
     border: 1px solid transparent;
     border-radius: 9px;
-    background: linear-gradient(#171717, #171717) padding-box, linear-gradient(90deg, var(--pf-magenta), var(--pf-violet), var(--pf-cyan), var(--pf-teal), var(--pf-lime)) border-box;
+    background:
+      linear-gradient(rgba(5, 5, 8, .58), rgba(5, 5, 8, .58)) padding-box,
+      url('/images/dark-aero-background.webp') center / cover padding-box,
+      linear-gradient(90deg, var(--pf-magenta), var(--pf-violet), var(--pf-cyan), var(--pf-teal), var(--pf-lime)) border-box;
     box-shadow: 0 12px 32px -16px rgba(11, 11, 15, .5);
     color: #fff;
     opacity: 0;
@@ -191,7 +194,7 @@
   .pf-tip__tag { padding: 3px 6px; border-radius: 3px; background: rgba(163, 230, 53, .13); color: #bef264; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: .12em; line-height: 1; }
   .pf-tip__time { color: #a3a3a3; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; }
   .pf-tip__text { display: block; color: #fff; font-size: 12px; font-weight: 400; line-height: 1.5; }
-  .pf-tip__arrow { position: absolute; right: 12px; bottom: -5px; width: 9px; height: 9px; transform: rotate(45deg); border-right: 1px solid var(--pf-violet); border-bottom: 1px solid var(--pf-violet); background: #171717; }
+  .pf-tip__arrow { position: absolute; right: 12px; bottom: -5px; width: 9px; height: 9px; transform: rotate(45deg); border-right: 1px solid var(--pf-violet); border-bottom: 1px solid var(--pf-violet); background: var(--dark-aero-background-image); background-size: cover; background-position: center; }
 
   .pf-toast__close {
     flex: none;

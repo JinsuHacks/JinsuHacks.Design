@@ -1,0 +1,49 @@
+---
+interface Props {
+  name:
+    | 'accessibility'
+    | 'bench'
+    | 'book'
+    | 'collaboration'
+    | 'console'
+    | 'getStarted'
+    | 'info'
+    | 'marketplace'
+    | 'messenger'
+    | 'movie'
+    | 'pc'
+    | 'photoGallery'
+    | 'sidebar';
+  size?: number;
+  class?: string;
+}
+
+const icons = {
+  accessibility: 'vista_accessibility.ico',
+  bench: 'vista_bench.ico',
+  book: 'vista_book_1.ico',
+  collaboration: 'vista_collab.ico',
+  console: 'vista_console.ico',
+  getStarted: 'vista_get_started.ico',
+  info: 'vista_info.ico',
+  marketplace: 'vista_marketplace.ico',
+  messenger: 'vista_messenger.ico',
+  movie: 'vista_movie.ico',
+  pc: 'vista_pc_1.ico',
+  photoGallery: 'vista_photo_gallery.ico',
+  sidebar: 'vista_sidebar_1.ico',
+} as const;
+
+const { name, size = 40, class: className = '' } = Astro.props;
+---
+
+<img
+  class={`vista-icon ${className}`}
+  src={`/icons/vista/${icons[name]}`}
+  width={size}
+  height={size}
+  style={`--vista-icon-size: ${size}px`}
+  alt=""
+  aria-hidden="true"
+  decoding="async"
+/>

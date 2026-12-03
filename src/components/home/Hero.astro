@@ -1,5 +1,6 @@
 ---
 import GeoShape from '@/components/ui/GeoShape.astro';
+import VistaIcon from '@/components/ui/VistaIcon.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -26,7 +27,7 @@ import GeoShape from '@/components/ui/GeoShape.astro';
 
   <div class="hero__content">
     <div class="hero__badge" data-animate="fade-in-up">
-      <span class="hero__badge-dot" aria-hidden="true"></span>
+      <VistaIcon name="getStarted" size={24} />
       <span>Independent design & development studio</span>
     </div>
 
@@ -67,25 +68,18 @@ import GeoShape from '@/components/ui/GeoShape.astro';
     display: flex;
     align-items: center;
     background-color: #eaf8f6;
+    background-image: url('/images/home-hero-background.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     overflow: hidden;
   }
 
   .hero::before {
     content: '';
     position: absolute;
-    top: 14%;
-    right: clamp(2rem, 7vw, 7rem);
-    bottom: 14%;
-    width: clamp(14rem, 31vw, 27rem);
-    background-image:
-      linear-gradient(180deg, rgba(250, 250, 250, .04), rgba(250, 250, 250, .12)),
-      url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1000&q=80&fit=crop');
-    background-size: cover;
-    background-position: center;
-    border: 1px solid rgba(255, 255, 255, .72);
-    border-radius: clamp(1.5rem, 4vw, 3rem);
-    box-shadow: 0 24px 70px rgba(49, 66, 104, .16), inset 0 1px 0 rgba(255, 255, 255, .8);
-    opacity: .68;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(234, 248, 246, .94) 0%, rgba(234, 248, 246, .78) 44%, rgba(234, 248, 246, .12) 100%);
     pointer-events: none;
     z-index: 0;
   }
@@ -176,6 +170,7 @@ import GeoShape from '@/components/ui/GeoShape.astro';
     font-weight: var(--font-extrabold);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-tight);
+    color: var(--metro-gray-900);
     margin-bottom: var(--space-6);
   }
 
@@ -221,15 +216,6 @@ import GeoShape from '@/components/ui/GeoShape.astro';
   }
 
   @media (max-width: 640px) {
-    .hero::before {
-      top: auto;
-      right: -2rem;
-      bottom: 8%;
-      width: 58vw;
-      height: 36%;
-      opacity: .32;
-    }
-
     .hero-bubble { opacity: .35; }
 
     .hero__title {

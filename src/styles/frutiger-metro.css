@@ -37,8 +37,12 @@
 
 .glass-panel-dark {
   background: var(--glass-bg-dark);
+  background-image: var(--dark-aero-background-image);
+  background-position: center;
+  background-size: cover;
   border-color: var(--glass-border);
   box-shadow: var(--glass-shadow-strong), var(--glass-inner-glow-dark);
+  color: var(--metro-white);
 }
 
 .glass-panel-gradient {

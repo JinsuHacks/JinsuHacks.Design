@@ -78,10 +78,10 @@ const { class: className = '' } = Astro.props;
     <label for="budget" class="form-label">Budget Range</label>
     <select id="budget" name="budget" class="form-select">
       <option value="">Select a budget range</option>
-      <option value="10k-25k">$10,000 - $25,000</option>
-      <option value="25k-50k">$25,000 - $50,000</option>
-      <option value="50k-100k">$50,000 - $100,000</option>
-      <option value="100k+">$100,000+</option>
+      <option value="10k-25k">$5 - $10</option>
+      <option value="25k-50k">$30 - $40</option>
+      <option value="50k-100k">$50 - $100</option>
+      <option value="100k+">$100+</option>
       <option value="not-sure">Not sure yet</option>
     </select>
   </div>
@@ -132,6 +132,17 @@ const { class: className = '' } = Astro.props;
   .contact-form {
     max-width: 600px;
     margin: 0 auto;
+  }
+
+  .contact-form .form-select {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    color-scheme: light;
+  }
+
+  .contact-form .form-select option {
+    color: var(--color-text);
+    background-color: var(--color-bg);
   }
 
   .form-honeypot {
