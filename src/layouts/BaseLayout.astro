@@ -82,6 +82,25 @@ const pageTitle = `${title} | JinsuHacks.Design`;
     <slot name="footer" />
     <Notification />
 
+    <dialog class="pinball-dialog" data-pinball-dialog aria-labelledby="pinball-title">
+      <div class="pinball-machine">
+        <button class="pinball-close" type="button" data-pinball-close aria-label="Close pinball machine">×</button>
+        <p class="pinball-eyebrow">JINSU ARCADE · BONUS ROUND</p>
+        <h2 id="pinball-title">Aero <span>Pinball</span></h2>
+        <div class="pinball-scoreboard">
+          <span>SCORE <strong data-pinball-score>00000</strong></span>
+          <span data-pinball-status aria-live="polite">Press space to launch</span>
+        </div>
+        <canvas class="pinball-canvas" data-pinball-canvas width="420" height="680" aria-label="Pinball machine. Use left and right arrow keys or the flipper buttons. Press space to launch."></canvas>
+        <div class="pinball-controls">
+          <button type="button" data-flipper="left" aria-label="Left flipper">◀ LEFT</button>
+          <button type="button" data-pinball-launch>LAUNCH · SPACE</button>
+          <button type="button" data-flipper="right" aria-label="Right flipper">RIGHT ▶</button>
+        </div>
+        <p class="pinball-hint">Arrow keys control the flippers · Space launches · Esc closes</p>
+      </div>
+    </dialog>
+
     <!-- View Transitions -->
     <script is:inline>
       if (document.startViewTransition) {

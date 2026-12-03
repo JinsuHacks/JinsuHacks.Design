@@ -15,6 +15,7 @@ import { initGeoShapes } from './geo-shapes.js';
 import { initCounters } from './counters.js';
 import { initImageLoader } from './image-loader.js';
 import { initCursorEffects } from './cursor-effects.js';
+import { initSecretPinball } from './secret-pinball.js';
 
 // Global initialization
 document.addEventListener('DOMContentLoaded', () => {
@@ -24,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initImageLoader();
   initCursorEffects();
+  initSecretPinball();
 
   // Smooth scroll for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
